@@ -1,23 +1,24 @@
-from currency import CurrencyConverter
+from currency import GoodConverter
 from settings import *
 
 INPUT_CODE_ERROR = 'Invalid currency code. Try again.'
 
-def input_currency_code(converter: CurrencyConverter, msg: str, error_msg: str = INPUT_CODE_ERROR) -> str:
+def input_good_code(converter: GoodConverter, msg: str, error_msg: str = INPUT_CODE_ERROR) -> str:
     while True:
         code = input(msg)
 
-        if converter.is_valid_currency(code):
+        if converter.is_valid_good(code):
            return code
         
         print(error_msg)
 
-def input_currency_volume():
+def input_volume():
     while True:
         try:
             volume = float(input('Enter volume: '))
         except ValueError:
             print('Entered value is not a number. Try again.')
+            continue
 
         if volume <= 0:
             print('Volume must be a positive value. Try again.')
@@ -27,15 +28,15 @@ def input_currency_volume():
 
 
 if __name__ == '__main__':
-    converter = CurrencyConverter()
+    converter = GoodConverter()
 
-    if converter.fetch_currencies():
+    if converter.fetch_goods():
         print(converter.show_currencies())
 
-        input_currency = input_currency_code(converter, 'Enter input currency code: ')
-        volume = input_currency_volume()
-        output_currency = input_currency_code(converter, 'Enter output currency code: ')
+        input_good = input_good_code(converter, 'Enter input good code: ')
+        volume = input_volume()
+        output_good = input_good_code(converter, 'Enter output good code: ')
 
-        output_volume = converter.convert_currency(input_currency, volume, output_currency)
+        output_volume = converter.convert_goods(input_good, volume, output_good)
 
-        print(f'Output: {output_volume} {output_currency}')
+        print(f'Output: {output_volume} {output_good}')
